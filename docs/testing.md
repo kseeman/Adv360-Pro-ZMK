@@ -12,7 +12,10 @@ behavior that cannot be confirmed from source alone.
 ## Base layout (Linux mode, default)
 
 - [ ] Alphanumerics, Shift, Tab, Esc, arrows, brackets as labeled.
-- [ ] Thumbs: CTRL (pos 35) = Ctrl; WM (36) = Super; APP (37) = Ctrl; pos 38 = Alt.
+- [ ] Thumbs, mirrored on both halves: CTRL (35/38) = Ctrl; WM (36/37) = Super;
+      APP (52/53) = Ctrl; ALT (67/68) = Alt.
+- [ ] One-handed left copy/paste: 52+C / 52+V while the right hand is off the keyboard.
+- [ ] Fn+Left/Right = Home/End; Fn+Up/Down = PgUp/PgDn.
 - [ ] APP+C/V/X/Z/S/F/A/W/T behave as Ctrl+… in a Linux app.
 - [ ] WM+1–9 / WM+H/J/K/L drive Hyprland (with host config per [shortcuts.md](shortcuts.md)).
 - [ ] Kitty: CTRL+Shift+C/V clipboard; CTRL+C interrupts; tmux/Neovim bindings normal.
@@ -24,7 +27,9 @@ behavior that cannot be confirmed from source alone.
 ## macOS mode
 
 - [ ] `Mod+1` switches to BT profile 0 and macOS layout; indicator LED turns red.
-- [ ] Thumbs: CTRL = Ctrl; WM = Option; APP = Command; pos 38 = Ctrl.
+- [ ] Thumbs, mirrored: CTRL (35/38) = Ctrl; WM (36/37) = Option; APP (52/53) = Command.
+- [ ] One-handed left copy/paste: 52+C / 52+V (emits Cmd+C/V).
+- [ ] Fn+arrow nav keys still work in macOS mode (overlay is transparent at the arrows).
 - [ ] APP+C/V/… behave as Cmd+… in a macOS app.
 - [ ] WM+… drives OmniWM (with host config).
 - [ ] Prefix keys unchanged in macOS mode: macro2 (pos 34) = Ctrl+B, macro4 (pos 39)
@@ -42,8 +47,8 @@ behavior that cannot be confirmed from source alone.
       layout wakes as **Linux base** (tap Mod+1 on the Mac machine to correct).
 - [ ] ⚠ Sleep/wake and host reconnect: layout state survives (no unexpected layer reset).
 - [ ] Other BT profiles (Mod+3/4/5 → profiles 2/3/4) still selectable.
-- [ ] BT clear: Mod + left-thumb CTRL position works in **both** OS modes; factory
-      Mod + right-thumb APP position works in Linux mode (shadowed in macOS mode —
+- [ ] BT clear: Mod + left-thumb CTRL position (35) works in **both** OS modes; factory
+      Mod + right inner small (37) works in Linux mode (shadowed in macOS mode —
       expected).
 
 ## Factory functionality

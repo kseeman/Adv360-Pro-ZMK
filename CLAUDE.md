@@ -13,9 +13,12 @@ Read `docs/architecture.md` before changing the keymap. Full docs: `docs/`.
 
 `config/adv360.keymap` (shared by both halves) defines layers by **raw index**:
 0 Base (Linux modifier mapping), 1 Keypad, 2 Fn, 3 Mod (hardware controls),
-4 Mac (thin macOS overlay: only thumb positions 36/37/38), 5–7 reserved.
-Logical modifiers on the thumb clusters: CTRL=pos 35, WM=pos 36 (Super/Option),
-APP=pos 37 (Ctrl/Command), pos 38 = native fallback (Alt/Ctrl).
+4 Mac (thin macOS overlay: macro key 20 + thumb positions 36/37 and 52/53), 5–7 reserved.
+Logical modifiers are **mirrored on both thumb clusters** (same role, same relative
+position on each half): CTRL = 35/38 (Ctrl/Ctrl), WM = 36/37 (Super/Option),
+APP = 52/53 (Ctrl/Command), ALT = 67/68 (Alt/Option). Nav keys live on the Fn layer
+at the arrow positions (Fn+Left/Right = Home/End, Fn+Up/Down = PgUp/PgDn) — bound
+there, not at the old thumb spots, so they work in macOS mode too.
 `os_mac` (Mod+1) = BT profile 0 + `&to 4`; `os_lin` (Mod+2) = BT profile 1 + `&to 0`;
 Mod+M / Mod+L switch layout without touching Bluetooth.
 
@@ -33,12 +36,13 @@ Mod+M / Mod+L switch layout without touching Bluetooth.
 
 - Layer references are raw indices (`&tog 1`, `&mo 2`, `&mo 3`, `&to 4`). Never insert
   or reorder layers; add new ones in reserved slots 5–7 or append. The Mac layer (4)
-  must stay all-`&trans` outside its deliberately bound positions (20, 36/37/38).
-- The Mac layer sits above Mod, so it shadows Mod-layer bindings at every position it
-  binds (20, 36–38) while active. Any Mod-layer control that must work in macOS mode
-  cannot live on those positions — that is why `&bt BT_CLR` is dual-bound at pos 35
-  (all modes) + 37 (factory, Linux only), and the left bootloader at pos 34 (all
-  modes) + 20 (factory, Linux only). Keep both of each, and re-check this rule
+  must stay all-`&trans` outside its deliberately bound positions (20, 36/37, 52/53).
+- The Mac layer sits above Mod **and Fn**, so it shadows their bindings at every
+  position it binds (20, 36/37, 52/53) while active. Any Mod/Fn binding that must work
+  in macOS mode cannot live on those positions — that is why `&bt BT_CLR` is dual-bound
+  at pos 35 (all modes) + 37 (factory, Linux only), the left bootloader at pos 34 (all
+  modes) + 20 (factory, Linux only), and the Fn-layer nav keys sit at the arrow
+  positions instead of the old thumb spots. Keep all of these, and re-check this rule
   whenever a new position is bound on the Mac layer.
 - The Keypad layer duplicates Base bindings explicitly — mirror any Base modifier
   change there.
