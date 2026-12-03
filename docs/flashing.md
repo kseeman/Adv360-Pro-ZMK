@@ -39,9 +39,9 @@ What survives: nothing relevant — the repo-built firmware defines everything a
 3. Flash the repo-built firmware to both halves (procedure above) — use the
    `firmware-no-clique` artifacts.
 4. On **both** computers: remove/forget the old keyboard Bluetooth device.
-5. Re-pair: `Mod+1` on the Mac machine (profile 1 + macOS layout), `Mod+2` on the
-   Linux machine (profile 2 + Linux layout). Clear a stuck profile with Mod +
-   BT-clear (right thumb, Gui position, while holding Mod) before pairing if needed.
+5. Re-pair: `Mod+1` on the Mac machine (BT profile 0 + macOS layout), `Mod+2` on the
+   Linux machine (BT profile 1 + Linux layout). Clear a stuck profile first if needed:
+   hold Mod and tap the left-thumb CTRL-position key (BT clear, works in both OS modes).
 6. Run the [testing.md](testing.md) checklist.
 
 ## Recovery

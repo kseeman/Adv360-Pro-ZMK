@@ -19,7 +19,7 @@ behavior that cannot be confirmed from source alone.
 
 ## macOS mode
 
-- [ ] `Mod+1` switches to BT profile 1 and macOS layout; indicator LED turns red.
+- [ ] `Mod+1` switches to BT profile 0 and macOS layout; indicator LED turns red.
 - [ ] Thumbs: CTRL = Ctrl; WM = Option; APP = Command; pos 38 = Ctrl.
 - [ ] APP+C/V/… behave as Cmd+… in a macOS app.
 - [ ] WM+… drives OmniWM (with host config).
@@ -33,7 +33,10 @@ behavior that cannot be confirmed from source alone.
 - [ ] ⚠ Power-cycle both halves: keyboard reconnects to the **last used BT profile**;
       layout wakes as **Linux base** (tap Mod+1 on the Mac machine to correct).
 - [ ] ⚠ Sleep/wake and host reconnect: layout state survives (no unexpected layer reset).
-- [ ] Other BT profiles (Mod+3/4/5) still selectable; BT clear works.
+- [ ] Other BT profiles (Mod+3/4/5 → profiles 2/3/4) still selectable.
+- [ ] BT clear: Mod + left-thumb CTRL position works in **both** OS modes; factory
+      Mod + right-thumb APP position works in Linux mode (shadowed in macOS mode —
+      expected).
 
 ## Factory functionality
 

@@ -53,8 +53,12 @@ Factory layer order and indices are preserved. Layers are referenced by raw inde
 
 Design rules:
 
-- **Higher index wins** in ZMK. The Mac overlay (4) sits above Mod (3), but it only binds
-  three thumb keys — all hardware controls on Mod remain reachable from either OS mode.
+- **Higher index wins** in ZMK. The Mac overlay (4) sits above Mod (3) and binds only
+  three thumb keys, so nearly all Mod-layer controls show through in either OS mode —
+  but at positions 36–38 the overlay shadows Mod while it is active (Mod + those keys
+  emit Option/Command/Ctrl in macOS mode instead of the Mod-layer binding). This is why
+  BT clear is bound at **both** thumb positions 35 and 37: position 35 works in every
+  mode, the factory position 37 only in Linux mode.
 - The Mac overlay must keep every position except 36/37/38 as `&trans` so Base, Keypad,
   Fn and Mod continue to show through.
 - New layers should use the reserved slots (5–7) or be appended; inserting/reordering
@@ -76,16 +80,18 @@ The indicator LED shows the color of the **highest active layer**
 
 Held `Mod` (right "mod2" key) plus:
 
+Profile numbering is ZMK's 0-based scheme throughout these docs: keys 1–5 map to
+profiles 0–4, matching factory.
+
 | Keys | Action |
 |---|---|
-| Mod+1 | `&os_mac` macro: select **BT profile 1** *and* activate macOS layout |
-| Mod+2 | `&os_lin` macro: select **BT profile 2** *and* activate Linux layout |
-| Mod+3/4/5 | Select BT profile 3/4/5 (no layout change) |
+| Mod+1 | `&os_mac` macro: select **BT profile 0** (Mac machine) *and* activate macOS layout |
+| Mod+2 | `&os_lin` macro: select **BT profile 1** (Linux machine) *and* activate Linux layout |
+| Mod+3/4/5 | Select BT profile 2/3/4 (no layout change) |
 | Mod+M | macOS layout only (`&to 4`) — for USB or manual override |
 | Mod+L | Linux layout only (`&to 0`) — for USB or manual override |
-| Mod+Gui-position (pos 37) | `&bt BT_CLR` — clear current profile's pairing |
-
-(Profiles are numbered 0–4 in ZMK; keys 1–5 map to profiles 0–4, matching factory.)
+| Mod+CTRL-position (pos 35) | `&bt BT_CLR` — clear current profile's pairing (works in both OS modes) |
+| Mod+APP-position (pos 37) | `&bt BT_CLR` — factory position; Linux mode only (shadowed by the Mac overlay) |
 
 The macros use `&to`, which activates the target layer and deactivates all other layers
 except the default — so the OS layouts are **mutually exclusive by construction**,

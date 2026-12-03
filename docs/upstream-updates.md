@@ -26,7 +26,7 @@ git merge upstream/V3.0
    - `settings-reset.uf2` updates and any "reset required" notes in upstream docs —
      these imply a settings reset when flashing the new build.
 2. **Resolve keymap conflicts** by re-applying our three customization groups
-   (they are marked by comments in the keymap):
+   (summarized in the keymap's file-header comment):
    - Base + keypad thumb modifiers (positions 35–38).
    - The `mac` layer replacing reserved `extra1`.
    - The `os_mac`/`os_lin` macros and the Mod-layer bindings (Mod+1/2/M/L).
