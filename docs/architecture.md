@@ -48,17 +48,18 @@ Factory layer order and indices are preserved. Layers are referenced by raw inde
 | 1 | `keypad` (Kp) | `&tog 1` (left "mod1" key) | Right-hand numpad; same modifiers as base |
 | 2 | `fn` (Fn) | `&mo 2` (bottom corner keys) | F1–F12 row, rest transparent |
 | 3 | `mod` (Mod) | `&mo 3` (right "mod2" key) | Hardware controls: BT, bootloader, version, backlight, OS switching |
-| 4 | `mac` (Mac) | `&to 4` via Mod+1 or Mod+M | **macOS overlay**: rebinds only thumb positions 36/37/38; everything else transparent |
+| 4 | `mac` (Mac) | `&to 4` via Mod+1 or Mod+M | **macOS overlay**: rebinds thumb positions 36/37/38 and macro key 20; everything else transparent |
 | 5–7 | `extra2`–`extra4` | reserved | Empty factory placeholder slots for future layers (nav, symbols, gaming, …) |
 
 Design rules:
 
 - **Higher index wins** in ZMK. The Mac overlay (4) sits above Mod (3) and binds only
-  three thumb keys, so nearly all Mod-layer controls show through in either OS mode —
-  but at positions 36–38 the overlay shadows Mod while it is active (Mod + those keys
-  emit Option/Command/Ctrl in macOS mode instead of the Mod-layer binding). This is why
-  BT clear is bound at **both** thumb positions 35 and 37: position 35 works in every
-  mode, the factory position 37 only in Linux mode.
+  four keys, so nearly all Mod-layer controls show through in either OS mode — but at
+  its bound positions (20, 36–38) the overlay shadows Mod while it is active. Any
+  Mod-layer control that must work in macOS mode is therefore dual-bound at an
+  overlay-transparent position: BT clear at thumb positions **35** (all modes) and 37
+  (factory position, Linux mode only), and the left-half bootloader at macro keys
+  **34** (all modes) and 20 (factory position, Linux mode only).
 - The Mac overlay must keep every position except 36/37/38 as `&trans` so Base, Keypad,
   Fn and Mod continue to show through.
 - New layers should use the reserved slots (5–7) or be appended; inserting/reordering
@@ -75,6 +76,21 @@ The indicator LED shows the color of the **highest active layer**
 - **macOS mode:** steady **red** (layer 4 active), which also masks the keypad/fn
   indicators while active. Useful side effect: the red light tells you the keyboard
   is in macOS mode.
+
+## Macro keys
+
+The four small inner-edge keys (positions 20/34 left, 21/39 right) are `&none` in the
+factory layout. Current assignments:
+
+| Pos | Base (Linux) | Mac overlay | Purpose |
+|---|---|---|---|
+| 20 (macro1) | `LG(P)` (Super+P) | `&Mac_Snip_Tool` (Ctrl+Cmd+Shift+4) | Screenshot — Hyprland binds Super+P ([shortcuts.md](shortcuts.md)); macOS region-snip to clipboard |
+| 21 (macro3) | `LG(SPACE)` | transparent (= Cmd+Space) | Launcher/Spotlight — same chord on both OSes |
+| 34 (macro2) | free (`&none`) | transparent | On the **Mod** layer: left-half bootloader (dual-bind, see above) |
+| 39 (macro4) | free (`&none`) | transparent | On the **Mod** layer: battery indicator (factory) |
+
+`&Mac_Snip_Tool` comes from upstream `config/macros.dtsi`, which ships many unbound
+chord macros — prefer reusing those before defining new ones.
 
 ## Bluetooth and OS switching
 

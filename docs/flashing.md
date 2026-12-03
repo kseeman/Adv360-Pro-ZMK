@@ -4,10 +4,13 @@
 
 Each half exposes a UF2 mass-storage drive in bootloader mode:
 
-- **Left half:** hold `Mod` and tap the `macro1` key (top-left small key, position 20
-  — bound to `&bootloader`), with the left half connected via USB.
+- **Left half:** hold `Mod` and tap the `macro1` key (upper inner-edge small key,
+  position 20 — bound to `&bootloader`), with the left half connected via USB.
+  In **macOS mode** position 20 is shadowed by the screenshot binding — use
+  `Mod+macro2` (position 34, the lower left small key) instead, which works in every
+  mode, or switch to Linux mode first (Mod+L).
 - **Right half:** hold `Mod` and tap `macro3` (position 21) with the right half
-  connected via USB.
+  connected via USB (works in every mode).
 - **Fallback:** the physical reset button on each module (paperclip; see User Manual
   §2.7 for location, §5.9 for use) — double-press to enter the bootloader. This works
   even when the firmware is broken.

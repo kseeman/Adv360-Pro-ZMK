@@ -48,6 +48,13 @@ the window managers implement the actions):
 | Close window | WM + Q |
 | Toggle floating | WM + V |
 
+## Macro keys (inner-edge small keys)
+
+| Key | Emits on Linux | Emits on macOS | Intended action |
+|---|---|---|---|
+| macro1 (pos 20) | Super+P | Ctrl+Cmd+Shift+4 | Screenshot (region to clipboard on macOS; Hyprland binds Super+P below) |
+| macro3 (pos 21) | Super+Space | Cmd+Space | Launcher (Hyprland) / Spotlight (macOS) — same physical key, same chord |
+
 ---
 
 # Recommended host configuration (OUT OF FIRMWARE SCOPE)
@@ -74,6 +81,7 @@ bind = $mainMod, SPACE, exec, <launcher>
 bind = $mainMod, F, fullscreen
 bind = $mainMod, Q, killactive
 bind = $mainMod, V, togglefloating
+bind = $mainMod, P, exec, hyprshot -m region --clipboard-only   # macro1 key emits Super+P
 ```
 
 ## OmniWM (macOS)

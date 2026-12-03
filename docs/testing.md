@@ -16,6 +16,8 @@ behavior that cannot be confirmed from source alone.
 - [ ] APP+C/V/X/Z/S/F/A/W/T behave as Ctrl+… in a Linux app.
 - [ ] WM+1–9 / WM+H/J/K/L drive Hyprland (with host config per [shortcuts.md](shortcuts.md)).
 - [ ] Kitty: CTRL+Shift+C/V clipboard; CTRL+C interrupts; tmux/Neovim bindings normal.
+- [ ] macro1 (pos 20) emits Super+P; macro3 (pos 21) emits Super+Space (launcher with
+      host config).
 
 ## macOS mode
 
@@ -23,6 +25,8 @@ behavior that cannot be confirmed from source alone.
 - [ ] Thumbs: CTRL = Ctrl; WM = Option; APP = Command; pos 38 = Ctrl.
 - [ ] APP+C/V/… behave as Cmd+… in a macOS app.
 - [ ] WM+… drives OmniWM (with host config).
+- [ ] macro1 (pos 20) triggers the region screenshot (Ctrl+Cmd+Shift+4); macro3
+      (pos 21) opens Spotlight (Cmd+Space).
 
 ## Switching & persistence
 
@@ -45,8 +49,10 @@ behavior that cannot be confirmed from source alone.
 - [ ] Fn keys (hold bottom-corner key): F1–F12.
 - [ ] Mod layer: battery indicator (Mod + pos 39), backlight toggle/incr/decr,
       RGB toggle.
-- [ ] Bootloader entry: Mod+macro1 (left), Mod+macro3 (right) — then reset without
-      flashing (paperclip or power cycle).
+- [ ] Bootloader entry: Mod+macro1 (left, Linux mode), Mod+macro2 (left, works in
+      both modes), Mod+macro3 (right) — then reset without flashing (paperclip or
+      power cycle). In macOS mode Mod+macro1 triggers the screenshot instead
+      (expected shadowing).
 - [ ] Battery level reported / indicators plausible on both halves.
 
 ## Result
