@@ -86,8 +86,13 @@ factory layout. Current assignments:
 |---|---|---|---|
 | 20 (macro1) | `LG(P)` (Super+P) | `&Mac_Snip_Tool` (Ctrl+Cmd+Shift+4) | Screenshot — Hyprland binds Super+P ([shortcuts.md](shortcuts.md)); macOS region-snip to clipboard |
 | 21 (macro3) | `LG(SPACE)` | transparent (= Cmd+Space) | Launcher/Spotlight — same chord on both OSes |
-| 34 (macro2) | free (`&none`) | transparent | On the **Mod** layer: left-half bootloader (dual-bind, see above) |
-| 39 (macro4) | free (`&none`) | transparent | On the **Mod** layer: battery indicator (factory) |
+| 34 (macro2) | `LC(B)` (Ctrl+B) | transparent (= Ctrl+B) | **tmux prefix** as a single tap. On the **Mod** layer: left-half bootloader (dual-bind, see above) |
+| 39 (macro4) | `LC(LSHIFT)` (held Ctrl+Shift) | transparent (= Ctrl+Shift) | **Kitty prefix** (`kitty_mod`): hold + letter covers the whole Ctrl+Shift family. On the **Mod** layer: battery indicator (factory) |
+
+The prefix keys are plain modifier/chord bindings (same mechanism as the thumb keys),
+not macros, and are deliberately OS-invariant: Kitty and tmux use Ctrl+Shift / Ctrl+B
+on both OSes. Pos 39 sits on the right half because most Kitty follow-up keys
+(C/V/T/W/E, arrows) are on the left — opposite-hand chording.
 
 `&Mac_Snip_Tool` comes from upstream `config/macros.dtsi`, which ships many unbound
 chord macros — prefer reusing those before defining new ones.

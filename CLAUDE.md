@@ -50,9 +50,10 @@ Mod+M / Mod+L switch layout without touching Bluetooth.
   `settings-reset.uf2`, `CHANGELOG.md` (upstream's changelog).
 - `config/keymap.json` is legacy Kinesis-editor metadata, unmaintained and already
   drifted — ignore it; graphical editing uses the nickcoutsos editor on the `.keymap`.
-- Firmware scope: modifiers, layers, BT switching only. No app detection, terminal
-  layers, clipboard macros, per-shortcut macros, or WM/Kitty config changes
-  (host recommendations live in `docs/shortcuts.md`).
+- Firmware scope: modifiers, layers, BT switching, and the macro/prefix keys on
+  positions 20/21/34/39 (pos 34 = Ctrl+B tmux prefix, pos 39 = held Ctrl+Shift Kitty
+  prefix). No app detection, terminal layers, clipboard macros, per-shortcut macros,
+  or WM/Kitty config changes (host recommendations live in `docs/shortcuts.md`).
 - Preserve factory hardware controls on the Mod layer: BT select/clear, `&bootloader`
   (both halves), `&macro_ver`, battery (`&stp STP_BAT`), backlight/RGB,
   `&studio_unlock`.

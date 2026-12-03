@@ -54,6 +54,12 @@ the window managers implement the actions):
 |---|---|---|---|
 | macro1 (pos 20) | Super+P | Ctrl+Cmd+Shift+4 | Screenshot (region to clipboard on macOS; Hyprland binds Super+P below) |
 | macro3 (pos 21) | Super+Space | Cmd+Space | Launcher (Hyprland) / Spotlight (macOS) — same physical key, same chord |
+| macro2 (pos 34) | Ctrl+B | Ctrl+B | **tmux prefix** as one tap: `34, f` sessionizer, `34, h/j/k/l` panes, `34, \|`/`-` splits |
+| macro4 (pos 39) | Ctrl+Shift (held) | Ctrl+Shift (held) | **Kitty prefix** (`kitty_mod`): hold + C/V clipboard, T/W tabs, E URL hints, P path hints, etc. |
+
+The prefix keys work identically in both OS modes (Kitty and tmux use the same chords
+everywhere). Pos 39 is on the right half because most Kitty follow-up keys are on the
+left half; the tmux prefix is tap-then-tap, so hand placement matters less.
 
 ---
 

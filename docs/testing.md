@@ -18,6 +18,8 @@ behavior that cannot be confirmed from source alone.
 - [ ] Kitty: CTRL+Shift+C/V clipboard; CTRL+C interrupts; tmux/Neovim bindings normal.
 - [ ] macro1 (pos 20) emits Super+P; macro3 (pos 21) emits Super+Space (launcher with
       host config).
+- [ ] macro2 (pos 34) taps as Ctrl+B (tmux prefix: `34, c` opens a window); macro4
+      (pos 39) held + C copies in Kitty, held + T opens a Kitty tab.
 
 ## macOS mode
 
@@ -25,6 +27,8 @@ behavior that cannot be confirmed from source alone.
 - [ ] Thumbs: CTRL = Ctrl; WM = Option; APP = Command; pos 38 = Ctrl.
 - [ ] APP+C/V/… behave as Cmd+… in a macOS app.
 - [ ] WM+… drives OmniWM (with host config).
+- [ ] Prefix keys unchanged in macOS mode: macro2 (pos 34) = Ctrl+B, macro4 (pos 39)
+      = held Ctrl+Shift (both transparent on the Mac overlay).
 - [ ] macro1 (pos 20) triggers the region screenshot (Ctrl+Cmd+Shift+4); macro3
       (pos 21) opens Spotlight (Cmd+Space).
 
