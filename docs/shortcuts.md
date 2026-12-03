@@ -1,0 +1,97 @@
+# Shortcut conventions
+
+The firmware provides the logical modifiers (see [architecture.md](architecture.md));
+the shortcuts below work through plain modifier mapping. **None of these are firmware
+macros.**
+
+## Application shortcuts (APP = right thumb, upper-left)
+
+Same physical chord on both OSes:
+
+| Action | Physical | macOS emits | Linux emits |
+|---|---|---|---|
+| Copy | APP + C | Cmd+C | Ctrl+C |
+| Paste | APP + V | Cmd+V | Ctrl+V |
+| Cut | APP + X | Cmd+X | Ctrl+X |
+| Undo | APP + Z | Cmd+Z | Ctrl+Z |
+| Save | APP + S | Cmd+S | Ctrl+S |
+| Find | APP + F | Cmd+F | Ctrl+F |
+| Select all | APP + A | Cmd+A | Ctrl+A |
+| Close tab | APP + W | Cmd+W | Ctrl+W |
+| New tab | APP + T | Cmd+T | Ctrl+T |
+
+On Linux, APP and CTRL both emit native Control from different physical keys — that is
+intentional.
+
+## Terminal (CTRL = left thumb, upper-left)
+
+CTRL always emits native Control on both OSes, so standard shell/tmux/Neovim behavior
+is untouched: Ctrl+C (interrupt), Ctrl+D (EOF), Ctrl+Z (suspend), Ctrl+R (history
+search), Ctrl+A / Ctrl+E (line navigation), tmux prefix, etc.
+
+Clipboard in Kitty uses CTRL+Shift+C / CTRL+Shift+V on both OSes.
+
+## Window management (WM = left thumb, upper-right)
+
+Desired cross-platform conventions (firmware emits WM = Super on Linux, Option on macOS;
+the window managers implement the actions):
+
+| Action | Physical |
+|---|---|
+| Switch workspace | WM + 1–9 |
+| Move window to workspace | WM + Shift + 1–9 |
+| Focus left/down/up/right | WM + H / J / K / L |
+| Move window left/down/up/right | WM + Shift + H / J / K / L |
+| Open terminal | WM + Enter |
+| App launcher | WM + Space |
+| Toggle fullscreen | WM + F |
+| Close window | WM + Q |
+| Toggle floating | WM + V |
+
+---
+
+# Recommended host configuration (OUT OF FIRMWARE SCOPE)
+
+The firmware work does not modify any host configuration. To complete the unified
+experience, align the hosts as follows — each change is made on the host, not here.
+
+## Hyprland (Linux)
+
+Use `SUPER` as `$mainMod` so WM (Super) drives the conventions above, e.g. in
+`hyprland.conf`:
+
+```conf
+$mainMod = SUPER
+bind = $mainMod, 1, workspace, 1            # … 2-9
+bind = $mainMod SHIFT, 1, movetoworkspace, 1
+bind = $mainMod, H, movefocus, l
+bind = $mainMod, J, movefocus, d
+bind = $mainMod, K, movefocus, u
+bind = $mainMod, L, movefocus, r
+bind = $mainMod SHIFT, H, movewindow, l     # … J/K/L
+bind = $mainMod, RETURN, exec, kitty
+bind = $mainMod, SPACE, exec, <launcher>
+bind = $mainMod, F, fullscreen
+bind = $mainMod, Q, killactive
+bind = $mainMod, V, togglefloating
+```
+
+## OmniWM (macOS)
+
+Configure OmniWM to use **Option** as its primary modifier and mirror the same actions
+(workspace switch on Option+1–9, focus on Option+H/J/K/L, move with Shift added,
+Option+Enter → Kitty, Option+Space → launcher, Option+F/Q/V as above).
+
+## Kitty (both OSes)
+
+Ensure consistent clipboard bindings in `kitty.conf` (Linux default already matches;
+set explicitly on macOS where Cmd+C/V are the defaults):
+
+```conf
+map ctrl+shift+c copy_to_clipboard
+map ctrl+shift+v paste_from_clipboard
+```
+
+Note: on macOS, Kitty's default Cmd+C/Cmd+V also keep working — APP+C in a terminal
+copies via Cmd+C there. On Linux, APP+C in a terminal emits Ctrl+C (interrupt), which
+is standard Linux terminal behavior; use CTRL+Shift+C to copy, as usual.

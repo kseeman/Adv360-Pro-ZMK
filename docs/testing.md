@@ -1,0 +1,51 @@
+# Manual hardware testing checklist
+
+A green CI build is **not** a release. Run this checklist on real hardware before
+tagging a build known-good ([building.md](building.md)). Items marked ⚠ verify
+behavior that cannot be confirmed from source alone.
+
+## Flash & identity
+
+- [ ] Both halves flashed from the same build; halves sync (right-half keys register).
+- [ ] `Mod+V` types the expected `YYYYMMDD-<branch>-<commit>` string.
+
+## Base layout (Linux mode, default)
+
+- [ ] Alphanumerics, Shift, Tab, Esc, arrows, brackets as labeled.
+- [ ] Thumbs: CTRL (pos 35) = Ctrl; WM (36) = Super; APP (37) = Ctrl; pos 38 = Alt.
+- [ ] APP+C/V/X/Z/S/F/A/W/T behave as Ctrl+… in a Linux app.
+- [ ] WM+1–9 / WM+H/J/K/L drive Hyprland (with host config per [shortcuts.md](shortcuts.md)).
+- [ ] Kitty: CTRL+Shift+C/V clipboard; CTRL+C interrupts; tmux/Neovim bindings normal.
+
+## macOS mode
+
+- [ ] `Mod+1` switches to BT profile 1 and macOS layout; indicator LED turns red.
+- [ ] Thumbs: CTRL = Ctrl; WM = Option; APP = Command; pos 38 = Ctrl.
+- [ ] APP+C/V/… behave as Cmd+… in a macOS app.
+- [ ] WM+… drives OmniWM (with host config).
+
+## Switching & persistence
+
+- [ ] `Mod+2` returns to Linux layout + profile 2; repeated Mod+1/Mod+2 toggling is
+      consistent (no layer stacking, no stuck modifiers — test by holding APP/WM
+      through a switch).
+- [ ] `Mod+M` / `Mod+L` switch layout only (test over USB).
+- [ ] ⚠ Power-cycle both halves: keyboard reconnects to the **last used BT profile**;
+      layout wakes as **Linux base** (tap Mod+1 on the Mac machine to correct).
+- [ ] ⚠ Sleep/wake and host reconnect: layout state survives (no unexpected layer reset).
+- [ ] Other BT profiles (Mod+3/4/5) still selectable; BT clear works.
+
+## Factory functionality
+
+- [ ] Keypad toggle (`tog` key): numpad works, white LED; toggling off restores base.
+      Note: Mod+1/Mod+2 pops the keypad layer (documented `&to` behavior).
+- [ ] Fn keys (hold bottom-corner key): F1–F12.
+- [ ] Mod layer: battery indicator (Mod + pos 39), backlight toggle/incr/decr,
+      RGB toggle.
+- [ ] Bootloader entry: Mod+macro1 (left), Mod+macro3 (right) — then reset without
+      flashing (paperclip or power cycle).
+- [ ] Battery level reported / indicators plausible on both halves.
+
+## Result
+
+Record date, Mod+V string, commit, and any failures in the GitHub Release notes.

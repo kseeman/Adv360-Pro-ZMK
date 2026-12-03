@@ -1,5 +1,13 @@
 # Kinesis Advantage 360 Pro ZMK Config
 
+> **Personal fork (kseeman).** This fork is the single source of truth for my keyboard:
+> a cross-platform layout with logical APP/WM/CTRL modifiers that behave identically on
+> macOS and Linux, switched together with the Bluetooth profile (Mod+1 / Mod+2).
+> Clique/ZMK Studio are intentionally not used. See [`docs/architecture.md`](docs/architecture.md)
+> for the design, [`docs/`](docs/) for build/flash/test/sync procedures, and
+> [`CLAUDE.md`](CLAUDE.md) for AI-assisted maintenance conventions.
+> The rest of this README is upstream documentation.
+
 ## Modifying the keymap
 
 [The ZMK documentation](https://zmk.dev/docs) covers both basic and advanced functionality and has a table of OS compatibility for keycodes. Please note that the RGB Underglow, Backlight and Power Management sections are not relevant to the Advantage 360 Pro's custom ZMK fork. For more information see [this note](#note)
