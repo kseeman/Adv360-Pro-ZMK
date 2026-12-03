@@ -4,7 +4,13 @@ The firmware provides the logical modifiers (see [architecture.md](architecture.
 the shortcuts below work through plain modifier mapping. **None of these are firmware
 macros.**
 
-## Application shortcuts (APP = right thumb, upper-left)
+All four logical modifiers are **mirrored on both thumb clusters** (CTRL = outer
+smalls 35/38, WM = inner smalls 36/37, APP = Home/PgUp spots 52/53, ALT = End/PgDn
+spots 67/68), so every chord below can be made with either hand — including one-handed
+with the left while the right hand is on the mouse (e.g. APP+C to copy). The displaced
+nav keys are Fn+Left/Right = Home/End, Fn+Up/Down = PgUp/PgDn.
+
+## Application shortcuts (APP = Home/PgUp thumb spots, both halves)
 
 Same physical chord on both OSes:
 
@@ -23,7 +29,7 @@ Same physical chord on both OSes:
 On Linux, APP and CTRL both emit native Control from different physical keys — that is
 intentional.
 
-## Terminal (CTRL = left thumb, upper-left)
+## Terminal (CTRL = outer top smalls, both halves)
 
 CTRL always emits native Control on both OSes, so standard shell/tmux/Neovim behavior
 is untouched: Ctrl+C (interrupt), Ctrl+D (EOF), Ctrl+Z (suspend), Ctrl+R (history
@@ -31,7 +37,7 @@ search), Ctrl+A / Ctrl+E (line navigation), tmux prefix, etc.
 
 Clipboard in Kitty uses CTRL+Shift+C / CTRL+Shift+V on both OSes.
 
-## Window management (WM = left thumb, upper-right)
+## Window management (WM = inner top smalls, both halves)
 
 Desired cross-platform conventions (firmware emits WM = Super on Linux, Option on macOS;
 the window managers implement the actions):

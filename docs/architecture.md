@@ -19,20 +19,27 @@ terminal layers, clipboard macros, or per-shortcut macros.
 
 ## Logical modifiers
 
-Three *logical* modifiers occupy fixed physical thumb-cluster positions. The OS layers
-map them to the native modifier each OS expects:
+Four *logical* modifiers are **mirrored on both thumb clusters, like Shift**: each role
+occupies the same relative position on each half, so any chord can be made with either
+hand (and one-handed on either hand, e.g. while the other hand is on the mouse). The OS
+layers map them to the native modifier each OS expects:
 
-| Logical | Purpose | Physical key | Linux emits | macOS emits |
+| Logical | Purpose | Mirrored pair (L/R) | Linux emits | macOS emits |
 |---|---|---|---|---|
-| **CTRL** | Terminal / native control | Left thumb, upper-left (pos 35) | Ctrl | Ctrl |
-| **WM** | Window & workspace management | Left thumb, upper-right (pos 36) | Super (LGUI) | Option (LALT) |
-| **APP** | Application shortcuts (copy/paste/…) | Right thumb, upper-left (pos 37) | Ctrl | Command (LGUI) |
-| — | Native-modifier fallback | Right thumb, upper-right (pos 38) | Alt (LALT) | Ctrl (RCTRL) |
+| **CTRL** | Terminal / native control | Outer top smalls (35 / 38) | Ctrl | Ctrl |
+| **WM** | Window & workspace management | Inner top smalls (36 / 37) | Super (LGUI) | Option (LALT) |
+| **APP** | Application shortcuts (copy/paste/…) | Home/PgUp spots (52 / 53) | Ctrl | Command (LGUI) |
+| **ALT** | Native Alt/Option | End/PgDn spots (67 / 68) | Alt (LALT) | Option (LALT) |
 
-All four native modifiers remain reachable on both OSes:
+All native modifiers remain reachable on both OSes, on both halves:
 
-- **Linux:** Ctrl (pos 35/37), Super (pos 36), Alt (pos 38), Shift (row-3 edges).
-- **macOS:** Ctrl (pos 35/38), Option (pos 36), Command (pos 37), Shift (row-3 edges).
+- **Linux:** Ctrl (35/38, and 52/53), Super (36/37), Alt (67/68), Shift (row-4 edges).
+- **macOS:** Ctrl (35/38), Option (36/37, and 67/68), Command (52/53), Shift (row-4 edges).
+
+The displaced navigation keys live on the **Fn layer at the arrow positions** —
+Fn+Left/Right = Home/End, Fn+Up/Down = PgUp/PgDn — deliberately bound there (not at
+their old thumb positions) so they work in both OS modes (the Mac overlay owns the old
+positions and would shadow the Fn layer at them).
 
 Position numbers refer to [`assets/key-positions.md`](../assets/key-positions.md).
 
@@ -48,20 +55,21 @@ Factory layer order and indices are preserved. Layers are referenced by raw inde
 | 1 | `keypad` (Kp) | `&tog 1` (left "mod1" key) | Right-hand numpad; same modifiers as base |
 | 2 | `fn` (Fn) | `&mo 2` (bottom corner keys) | F1–F12 row, rest transparent |
 | 3 | `mod` (Mod) | `&mo 3` (right "mod2" key) | Hardware controls: BT, bootloader, version, backlight, OS switching |
-| 4 | `mac` (Mac) | `&to 4` via Mod+1 or Mod+M | **macOS overlay**: rebinds thumb positions 36/37/38 and macro key 20; everything else transparent |
+| 4 | `mac` (Mac) | `&to 4` via Mod+1 or Mod+M | **macOS overlay**: rebinds thumb positions 36/37 (WM→Option) and 52/53 (APP→Command) and macro key 20; everything else transparent |
 | 5–7 | `extra2`–`extra4` | reserved | Empty factory placeholder slots for future layers (nav, symbols, gaming, …) |
 
 Design rules:
 
 - **Higher index wins** in ZMK. The Mac overlay (4) sits above Mod (3) and binds only
-  four keys, so nearly all Mod-layer controls show through in either OS mode — but at
-  its bound positions (20, 36–38) the overlay shadows Mod while it is active. Any
-  Mod-layer control that must work in macOS mode is therefore dual-bound at an
-  overlay-transparent position: BT clear at thumb positions **35** (all modes) and 37
-  (factory position, Linux mode only), and the left-half bootloader at macro keys
-  **34** (all modes) and 20 (factory position, Linux mode only).
-- The Mac overlay must keep every position except 36/37/38 as `&trans` so Base, Keypad,
-  Fn and Mod continue to show through.
+  a handful of keys, so nearly all Mod-layer controls show through in either OS mode —
+  but at its bound positions (20, 36/37, 52/53) the overlay shadows Mod *and Fn* while
+  it is active. Any Mod-layer control that must work in macOS mode is therefore
+  dual-bound at an overlay-transparent position: BT clear at thumb positions **35**
+  (all modes) and 37 (factory position, Linux mode only), and the left-half bootloader
+  at macro keys **34** (all modes) and 20 (factory position, Linux mode only). The same
+  rule is why the Fn-layer nav keys sit at the arrow positions, not the old thumb spots.
+- The Mac overlay must keep every position except 20, 36/37 and 52/53 as `&trans` so
+  Base, Keypad, Fn and Mod continue to show through.
 - New layers should use the reserved slots (5–7) or be appended; inserting/reordering
   layers requires updating every raw `&tog`/`&mo`/`&to` index in the keymap.
 - Keypad duplicates the base bindings explicitly (factory idiom), so any base-layer
@@ -112,7 +120,7 @@ profiles 0–4, matching factory.
 | Mod+M | macOS layout only (`&to 4`) — for USB or manual override |
 | Mod+L | Linux layout only (`&to 0`) — for USB or manual override |
 | Mod+CTRL-position (pos 35) | `&bt BT_CLR` — clear current profile's pairing (works in both OS modes) |
-| Mod+APP-position (pos 37) | `&bt BT_CLR` — factory position; Linux mode only (shadowed by the Mac overlay) |
+| Mod+right-inner-small (pos 37) | `&bt BT_CLR` — factory position; Linux mode only (shadowed by the Mac overlay) |
 
 The macros use `&to`, which activates the target layer and deactivates all other layers
 except the default — so the OS layouts are **mutually exclusive by construction**,
