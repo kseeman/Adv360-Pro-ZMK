@@ -1,3 +1,27 @@
+/*
+ * Cross-platform layout (see docs/architecture.md).
+ *
+ * Logical modifiers on the thumb clusters (positions per assets/key-positions.md):
+ *   pos 35 CTRL  -> LCTRL on both OSes
+ *   pos 36 WM    -> LGUI (Super) on Linux, LALT (Option) on macOS
+ *   pos 37 APP   -> LCTRL on Linux, LGUI (Command) on macOS
+ *   pos 38 native fallback -> LALT on Linux, RCTRL on macOS
+ *
+ * Layers (raw indices; do not insert or reorder — &tog/&mo/&to reference them):
+ *   0 Base (Linux mapping, default)  1 Keypad  2 Fn  3 Mod
+ *   4 Mac (thin macOS overlay: pos 20 + thumb pos 36/37/38; all else &trans)
+ *   5-7 reserved
+ *
+ * OS + Bluetooth switching on the Mod layer:
+ *   Mod+1 &os_mac = BT profile 0 + macOS layout   Mod+2 &os_lin = BT profile 1 + Linux layout
+ *   Mod+M = macOS layout only, Mod+L = Linux layout only (USB / manual override)
+ *
+ * Macro keys: pos 20 = screenshot (LG(P) on Linux, Mac_Snip_Tool via Mac overlay),
+ *   pos 21 = LG(SPACE) on both OSes. The Mac overlay shadows Mod at pos 20, so the
+ *   left bootloader is dual-bound on Mod at pos 20 and pos 34 (like BT_CLR at 35/37).
+ *   pos 34 = LC(B) tap (tmux prefix), pos 39 = LC(LSHIFT) hold (Kitty kitty_mod
+ *   prefix) — both OSes; Mod-layer bootloader (34) / battery (39) are unaffected.
+ */
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
@@ -20,6 +44,19 @@
           flavor = "tap-preferred";
           bindings = <&kp>, <&kp>;
       };
+
+      os_mac: os_mac {
+          compatible = "zmk,behavior-macro";
+          label = "os_mac";
+          #binding-cells = <0>;
+          bindings = <&bt BT_SEL 0>, <&to 4>;
+      };
+      os_lin: os_lin {
+          compatible = "zmk,behavior-macro";
+          label = "os_lin";
+          #binding-cells = <0>;
+          bindings = <&bt BT_SEL 1>, <&to 0>;
+      };
     };
 
   keymap {
@@ -29,8 +66,8 @@
       display-name = "Base";
       bindings = <
         &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &tog 1                                                           &mo 3 &kp N6 &kp N7 &kp N8    &kp N9   &kp N0   &kp MINUS
-        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &none                                                            &none &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
-        &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &none           &kp LCTRL &kp LALT &kp LGUI  &kp RCTRL           &none &kp H  &kp J  &kp K     &kp L    &kp SEMI &kp SQT
+        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &kp LG(P)                                                &kp LG(SPACE) &kp Y  &kp U  &kp I     &kp O    &kp P    &kp BSLH
+        &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &kp LC(B)       &kp LCTRL &kp LGUI &kp LCTRL &kp LALT    &kp LC(LSHIFT) &kp H  &kp J  &kp K     &kp L    &kp SEMI &kp SQT
         &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp HOME &kp PG_UP                           &kp N  &kp M  &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
         &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                &kp BSPC &kp DEL   &kp END  &kp PG_DN &kp ENTER &kp SPACE              &kp UP &kp DOWN  &kp LBKT &kp RBKT &mo 2
       >;
@@ -39,8 +76,8 @@
       display-name = "Kp";
       bindings = <
         &kp EQUAL &kp N1    &kp N2   &kp N3   &kp N4     &kp N5 &trans                                                           &mo 3 &kp N6 &kp KP_NUM &kp KP_EQUAL &kp KP_DIVIDE &kp KP_MULTIPLY &kp MINUS
-        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &none                                                            &none &kp Y  &kp KP_N7  &kp KP_N8    &kp KP_N9     &kp KP_MINUS    &kp BSLH
-        &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &none           &kp LCTRL &kp LALT &kp LGUI  &kp RCTRL           &none &kp H  &kp KP_N4  &kp KP_N5    &kp KP_N6     &kp KP_PLUS     &kp SQT
+        &kp TAB   &kp Q     &kp W    &kp E    &kp R      &kp T  &kp LG(P)                                                &kp LG(SPACE) &kp Y  &kp KP_N7  &kp KP_N8    &kp KP_N9     &kp KP_MINUS    &kp BSLH
+        &kp ESC   &kp A     &kp S    &kp D    &kp F      &kp G  &kp LC(B)       &kp LCTRL &kp LGUI &kp LCTRL &kp LALT    &kp LC(LSHIFT) &kp H  &kp KP_N4  &kp KP_N5    &kp KP_N6     &kp KP_PLUS     &kp SQT
         &kp LSHFT &kp Z     &kp X    &kp C    &kp V      &kp B                            &kp HOME &kp PG_UP                           &kp N  &kp KP_N1  &kp KP_N2    &kp KP_N3     &kp KP_ENTER    &kp RSHFT
         &mo 2     &kp GRAVE &kp CAPS &kp LEFT &kp RIGHT                &kp BSPC &kp DEL   &kp END  &kp PG_DN &kp ENTER &kp KP_N0              &kp UP     &kp DOWN     &kp KP_DOT    &kp RBKT        &mo 2
       >;
@@ -58,16 +95,22 @@
     mod {
       display-name = "Mod";
       bindings = <
-        &none &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none                                                                     &trans                 &none        &none        &none        &none &none &none
+        &none &os_mac      &os_lin      &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &none                                                                     &trans                 &none        &none        &none        &none &none &none
         &none &none        &none        &none        &none        &none        &bootloader                                                               &bootloader            &none        &none        &none        &none &none &none
-        &studio_unlock &none        &none        &none        &none        &none        &none                   &none &none &bt BT_CLR &none                      &stp STP_BAT &none        &none        &none        &none &none &none
-        &none &none        &none        &none        &macro_ver   &none                                      &none &none                                                        &none        &none        &none        &none &none &none
+        &studio_unlock &none        &none        &none        &none        &none        &bootloader             &bt BT_CLR &none &bt BT_CLR &none                 &stp STP_BAT &none        &none        &none        &to 0 &none &none
+        &none &none        &none        &none        &macro_ver   &none                                      &none &none                                                        &none        &to 4        &none        &none &none &none
         &none &none        &none        &none        &none                                       &none &none &none &none      &bl BL_TOG &rgb_ug RGB_TOG                                     &bl BL_INC   &bl BL_DEC   &none &none &none
       >;
     };
-    extra1 { 
-      display-name = "Red";    
-      status = "reserved";
+    mac {
+      display-name = "Mac";
+      bindings = <
+        &trans &trans &trans &trans &trans &trans &trans                                             &trans &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans &trans &Mac_Snip_Tool                                     &trans &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans &trans &trans        &trans &kp LALT &kp LGUI &kp RCTRL   &trans &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans &trans                      &trans   &trans                      &trans &trans &trans &trans &trans &trans
+        &trans &trans &trans &trans &trans               &trans &trans &trans   &trans   &trans &trans             &trans &trans &trans &trans &trans
+      >;
     };
 
     extra2 { 
